@@ -1,11 +1,11 @@
+#include "BaseOne.h"
 #include <iostream> // this library will give me the standard input and output of the 
 #include <string> // this will give me the string and the getkine
 #include <cctype> 
 
-int main() {
-
-    std::string holdPassword; // this will get the input that i just enter for the console 
-    int score = 0;
+double PasswordCheck(){
+     std::string holdPassword; // this will get the input that i just enter for the console 
+     int score = 0;
 
 
     std::cout<<"Please Enter you Password: ";
@@ -60,18 +60,16 @@ int main() {
 
         if(score == 5){
             std::cout<<"Strong password \n";
-            std::cout<<"The password is valie!";
+            std::cout<<"The password is valie \n!";
         }
         else if (score >= 3)
         {
-            std::cout<<"Medium password";
+            std::cout<<"Medium password \n";
         }
         else{
             std::cout<<"Weak password\n";
         }
-        
-    
-    return 0;
 
+        return 0;
 
 }
