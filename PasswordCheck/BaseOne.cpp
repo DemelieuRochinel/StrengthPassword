@@ -2,15 +2,17 @@
 #include <iostream> // this library will give me the standard input and output of the 
 #include <string> // this will give me the string and the getkine
 #include <cctype> 
+using namespace std;
+    
 
 double PasswordCheck(){
-     std::string holdPassword; // this will get the input that i just enter for the console 
+     string holdPassword; // this will get the input that i just enter for the console 
      int score = 0;
 
 
-    std::cout<<"Please Enter you Password: ";
+    cout<<"Please Enter you Password: ";
 
-    std::getline(std::cin, holdPassword);
+    getline(std::cin, holdPassword);
 
     int TheLength = holdPassword.length();
 
@@ -26,28 +28,28 @@ double PasswordCheck(){
     for(char c : holdPassword){
 
         //the static_cast<unsigned char>(c) convert c to an unsigend char but it doesn't change thhe original c.
-        if(std::isupper(static_cast<unsigned char>(c))) {
+        if(isupper(static_cast<unsigned char>(c))) {
             hasUpper = true;
         }
 
-        if(std::islower(static_cast<unsigned char>(c))) {
+        if(islower(static_cast<unsigned char>(c))) {
             hasLower = true;
         }
 
-        if(std::isdigit(static_cast<unsigned char>(c))) {
+        if(isdigit(static_cast<unsigned char>(c))) {
             hasDigit = true;
         }
 
-        if(std::ispunct(static_cast<unsigned char>(c))) {
+        if(ispunct(static_cast<unsigned char>(c))) {
             hasSymbole = true;
         }
     }
 
 
-    if(!hasDigit){std::cout<<"Please your password must have a number \n";}
-    if(!hasLower){std::cout<<"Please your password must have a small letter \n";}
-    if(!hasUpper){std::cout<<"Please your password must have a capital letter \n";}
-    if(!hasSymbole){std::cout<<"Please your password must have a symbole \n";}
+    if(!hasDigit){cout<<"Please your password must have a number \n";}
+    if(!hasLower){cout<<"Please your password must have a small letter \n";}
+    if(!hasUpper){cout<<"Please your password must have a capital letter \n";}
+    if(!hasSymbole){cout<<"Please your password must have a symbole \n";}
     
         if(TheLength >= 8){
             score++;
@@ -59,15 +61,15 @@ double PasswordCheck(){
         if(hasSymbole){score++;}
 
         if(score == 5){
-            std::cout<<"Strong password \n";
-            std::cout<<"The password is valie \n!";
+            cout<<"Strong password \n";
+            cout<<"The password is valie! \n";
         }
         else if (score >= 3)
         {
-            std::cout<<"Medium password \n";
+            cout<<"Medium password \n";
         }
         else{
-            std::cout<<"Weak password\n";
+            cout<<"Weak password\n";
         }
 
         return 0;
