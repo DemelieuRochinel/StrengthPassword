@@ -2,21 +2,20 @@
 #include <iostream> // this library will give me the standard input and output of the 
 #include <string> // this will give me the string and the getkine
 #include <cctype> 
+
 using namespace std;
     
-
+//Impplementation of a strong, midum and weak Password in modern system to avoid horaker to hack owr system and controle our data. 
 double PasswordCheck(){
-     string holdPassword; // this will get the input that i just enter for the console 
-     int score = 0;
 
+     string holdPassword;  
+     int numberOfCharacter = 0;
 
     cout<<"Please Enter you Password: ";
 
-    getline(std::cin, holdPassword);
-
+    getline(cin, holdPassword);
     int TheLength = holdPassword.length();
-
-    if(TheLength < 8){std::cout<<"the password must be at least 8 character. \n";}
+    if(TheLength < 8){cout<<"the password must be at least 8 character. \n";}
     
     
     //now when it return i have to check it if i containe any of this boolean
@@ -52,19 +51,19 @@ double PasswordCheck(){
     if(!hasSymbole){cout<<"Please your password must have a symbole \n";}
     
         if(TheLength >= 8){
-            score++;
+             numberOfCharacter ++;
         } 
 
-        if(hasUpper){score++;}
-        if(hasDigit){score++;}
-        if(hasLower){score++;}
-        if(hasSymbole){score++;}
+        if(hasUpper){ numberOfCharacter ++;}
+        if(hasDigit){ numberOfCharacter ++;}
+        if(hasLower){ numberOfCharacter ++;}
+        if(hasSymbole){ numberOfCharacter ++;}
 
-        if(score == 5){
+        if( numberOfCharacter  == 5){
             cout<<"Strong password \n";
             cout<<"The password is valie! \n";
         }
-        else if (score >= 3)
+        else if ( numberOfCharacter  >= 3)
         {
             cout<<"Medium password \n";
         }
