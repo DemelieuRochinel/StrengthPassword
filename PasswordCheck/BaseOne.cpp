@@ -15,7 +15,7 @@ double PasswordCheck(){
 
     getline(cin, holdPassword);
     int TheLength = holdPassword.length();
-    if(TheLength < 8){cout<<"the password must be at least 8 character. \n";}
+    if(TheLength < 8){cout<<"the password must be at least 8 character.\n";}
     
     
     //now when it return i have to check it if i containe any of this boolean
